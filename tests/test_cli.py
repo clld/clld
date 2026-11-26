@@ -14,7 +14,8 @@ def test_create_downloads(testsdir):
 def test_create(tmp_path):
     outdir = tmp_path / 'app'
     main(['create', '--quiet', str(outdir)])
-    assert outdir.joinpath('setup.py').exists()
+    assert outdir.joinpath('pyproject.toml').exists()
+    assert not outdir.joinpath('setup.py').exists()
     with pytest.raises(ValueError):
         main(['create', '--quiet', str(outdir)])
     main(['create', '--quiet', '--force', str(outdir), "domain=example.org"])
