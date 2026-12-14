@@ -15,7 +15,6 @@ from pyramid.httpexceptions import HTTPNotFound, HTTPMovedPermanently, HTTPGone
 from pyramid import events
 from pyramid.config import Configurator
 from pyramid.request import Request
-from pyramid.asset import abspath_from_asset_spec
 from pyramid.renderers import JSON, JSONP
 from pyramid.settings import asbool
 from clldutils.path import md5, git_describe
@@ -474,8 +473,8 @@ def includeme(config: Configurator):  # noqa: PLR0915,PLR0912,C901
         config.add_settings(favicon)
 
     config.add_settings({
-        'clld.favicon_hash': md5(abspath_from_asset_spec(
-            config.registry.settings['clld.favicon']))})
+        'clld.favicon_hash': md5(config.resolve_asset(
+            config.registry.settings['clld.favicon']).abspath())})
 
     translation_dirs = ['clld:locale']
     if pkg_dir.joinpath('locale').exists():

@@ -5,7 +5,8 @@ Changes
 Unreleased
 ~~~~~~~~~~
 
-Upgraded project template.
+- Upgraded project template.
+- Started upgrading to Pyramid 2.2.
 
 
 13.1.0
