@@ -6,9 +6,7 @@ from pyramid.config import Configurator
 
 from clld import interfaces
 from clld.web.adapters.base import Index, Representation, Json
-from clld.web.adapters.geojson import (
-    GeoJson, GeoJsonLanguages, GeoJsonParameter, GeoJsonParameterFlatProperties,
-)
+from clld.web.adapters.geojson import GeoJson, GeoJsonLanguages, GeoJsonParameter
 from clld.web.adapters.md import BibTex, TxtCitation
 from clld.web.adapters.rdf import Rdf, RdfIndex
 from clld.web.adapters import biblio
@@ -92,13 +90,6 @@ def includeme(config):
             'md_html.mako',
             {'rel': 'describedby'}))
 
-    specs.append((
-        interfaces.ILanguage, Index,
-        'application/vnd.google-earth.kml+xml',
-        'kml',
-        'clld:web/templates/language/kml.mako',
-        {'send_mimetype': 'application/xml'}))
-
     config.register_adapters(specs)
 
     for cls in [BibTex, TxtCitation]:
@@ -115,10 +106,6 @@ def includeme(config):
         GeoJsonParameter,
         interfaces.IParameter,
         name=GeoJson.mimetype)
-    config.register_adapter(
-        GeoJsonParameterFlatProperties,
-        interfaces.IParameter,
-        name=GeoJsonParameterFlatProperties.mimetype)
     config.include(biblio)
 
 

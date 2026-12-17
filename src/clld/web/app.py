@@ -17,6 +17,7 @@ from pyramid.config import Configurator
 from pyramid.request import Request
 from pyramid.renderers import JSON, JSONP
 from pyramid.settings import asbool
+import pyramid.asset
 from clldutils.path import md5, git_describe
 
 import clld
@@ -44,6 +45,13 @@ from clld.web.request import ClldRequest
 
 assert clld
 assert assets
+
+
+def abspath_from_asset_spec(config, spec):
+    if hasattr(config, 'resolve_asset'):  # Pyramid >= 2.2
+        return config.resolve_asset(spec).abspath()
+    # Pyramid <= 2.1
+    return pyramid.asset.abspath_from_asset_spec(spec)  # pragma: no cover
 
 
 def menu_item(route_name: str, ctx, req: Request, label: str | None = None):
@@ -473,8 +481,8 @@ def includeme(config: Configurator):  # noqa: PLR0915,PLR0912,C901
         config.add_settings(favicon)
 
     config.add_settings({
-        'clld.favicon_hash': md5(config.resolve_asset(
-            config.registry.settings['clld.favicon']).abspath())})
+        'clld.favicon_hash': md5(
+            abspath_from_asset_spec(config, config.registry.settings['clld.favicon']))})
 
     translation_dirs = ['clld:locale']
     if pkg_dir.joinpath('locale').exists():

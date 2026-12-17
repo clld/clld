@@ -26,30 +26,6 @@ def pacific_centered():
     _PACIFIC_CENTERED = True
 
 
-def _flatten(d, parent_key=''):
-    items = []
-
-    if isinstance(d, list):
-        for i, v in enumerate(d):
-            items.extend(_flatten(v, '_'.join(filter(None, [parent_key, str(i)]))))
-    elif isinstance(d, dict):
-        for k, v in d.items():
-            new_key = parent_key + '_' + k if parent_key else k
-            items.extend(_flatten(v, new_key))
-    else:
-        items.append((parent_key, d))
-    return items
-
-
-def flatten(d):
-    """tilemill can only handle flat properties objects.
-
-    >>> sorted(flatten({'a': {'b': [1, {'c': 4}, 3]}}).keys())
-    ['a_b_0', 'a_b_1_c', 'a_b_2']
-    """
-    return dict(_flatten(d))
-
-
 def get_lonlat(obj):
     """
     Return coordinates of an object taking into account whether maps are pacific centered.
@@ -222,24 +198,6 @@ class GeoJsonCombinationDomainElement(GeoJson):
         return {
             'icon': icon.url(req) if icon else '',
             'zindex': 1000 - len(ctx.languages)}
-
-
-class GeoJsonParameterFlatProperties(GeoJsonParameter):
-
-    """GeoJSON with flattened feature properties for importing in tilemill.
-
-    .. seealso: https://github.com/mapbox/tilemill/issues/2294
-    """
-
-    name = "GeoJSON for tilemill"
-    extension = 'flat.geojson'
-    mimetype = 'application/flat+geojson'
-
-    def render(self, ctx, req, dump=True):
-        res = json.loads(GeoJson.render(self, ctx, req, dump=True))
-        for f in res['features']:
-            f['properties'] = flatten(f['properties'])
-        return pyramid_render('json', res, request=req) if dump else res
 
 
 @implementer(interfaces.IIndex)

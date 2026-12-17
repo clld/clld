@@ -37,7 +37,6 @@ class Renderable:
         return 'utf-8' \
             if self.mimetype.startswith('text/') \
             or 'xml' in self.mimetype \
-            or 'kml' in self.mimetype \
             else None
 
     def render_to_response(self, ctx, req: ClldRequest):

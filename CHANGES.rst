@@ -6,7 +6,8 @@ Unreleased
 ~~~~~~~~~~
 
 - Upgraded project template.
-- Started upgrading to Pyramid 2.2.
+- Started upgrading to Pyramid 2.2a1.
+- Removed obsolete adapters.
 
 
 13.1.0

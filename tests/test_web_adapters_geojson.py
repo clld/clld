@@ -31,11 +31,6 @@ def test_GeoJsonParameterMultipleValueSets(env):
     assert '{' in adapter.render(Parameter.get('no-domain'), env['request'])
 
 
-def test_GeoJsonParameterFlatProperties(env):
-    adapter = geojson.GeoJsonParameterFlatProperties(None)
-    assert '{' in adapter.render(Parameter.get('no-domain'), env['request'])
-
-
 def test_GeoJsonLanguages(env):
     class MockLanguages(DataTable):
         def get_query(self, *args, **kw):
