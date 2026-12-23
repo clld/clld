@@ -611,7 +611,7 @@ class DataTable(Component):
             limit = min(limit, DISPLAY_LIMIT)
         query = query\
             .limit(DISPLAY_LIMIT if limit == -1 else limit)\
-            .offset(type_coerce(int, self.req.params.get('iDisplayStart', offset), offset))
+            .offset(max([type_coerce(int, self.req.params.get('iDisplayStart', offset), offset), 0]))
 
         return query
 
